@@ -22,9 +22,23 @@
             <a href="{% url 'webapp:project_update' pk=project.id %}" class="btn btn-outline-light btn-sm mb-2">Изменить проект</a>
             <a href="{% url 'webapp:project_delete' pk=project.id %}" class="btn btn-outline-light btn-sm mb-2">Удалить проект</a>
             <a href="{% url 'webapp:task_create' project.id %}" class="btn btn-outline-light btn-sm mb-2">Добавить задачу</a>
+            <a href="{% url 'webapp:project_add_user' project.id %}" class="btn btn-outline-light btn-sm mb-2">Добавить пользователя</a>
         {% endif %}
       </div>
     </div>
+
+    <div class="mb-4">
+            <strong>Участники проекта:</strong>
+            <div class="d-flex flex-wrap mt-2">
+                {% for member in project.users.all %}
+                    <div class="text-center mx-2">
+                        {{ member.username }}
+                    </div>
+                {% empty %}
+                    <span class="text-white-50 small">Никого нет</span>
+                {% endfor %}
+            </div>
+        </div>
 
     <h4 class="mb-3">Задачи</h4>
     <div class="row row-cols-2 row-cols-md-3">

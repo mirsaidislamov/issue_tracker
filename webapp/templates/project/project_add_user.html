@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Добавить участника в проект{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <h2 class="mb-4">Добавить участника в проект</h2>
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">{{ project.name }}</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted mb-4">
+                        Выберите пользователя из списка ниже, чтобы добавить его в проект.
+                    </p>
+
+                    {% if available_users %}
+                        <form method="POST">
+                            {% csrf_token %}
+                            <div class="mb-4">
+                                <label for="user_select" class="form-label fw-bold">Пользователь</label>
+                                <select name="user_id" id="user_select" class="form-select form-select-lg" required>
+                                    <option value="">Выберите пользователя</option>
+                                    {% for user in available_users %}
+                                        <option value="{{ user.id }}">
+                                            {{ user.username }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="d-grid d-md-flex gap-2">
+                                <button type="submit" class="btn btn-success px-5">
+                                    Добавить в проект
+                                </button>
+                                <a href="{% url 'webapp:project_detail' project.pk %}"
+                                   class="btn btn-outline-secondary">
+                                    Отмена
+                                </a>
+                            </div>
+                        </form>
+                    {% else %}
+                        <div class="alert alert-info" role="alert">
+                            Все зарегистрированные пользователи уже добавлены в этот проект.
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

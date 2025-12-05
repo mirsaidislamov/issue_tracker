@@ -1,6 +1,8 @@
-from django.shortcuts import redirect
+from django.contrib.auth import get_user_model
+from django.shortcuts import redirect, get_object_or_404, render
 from django.urls import reverse_lazy
 from django.utils.http import urlencode
+from django.views import View
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 from django.db.models import Q
 from django.contrib.auth.mixins import LoginRequiredMixin
@@ -53,6 +55,7 @@ class ProjectDetailView(DetailView):
         context = super(ProjectDetailView, self).get_context_data(**kwargs)
         project = self.object
         context['tasks'] = project.tasks.all()
+        context['project_members'] = project.users.all()
         return context
 
 
@@ -71,3 +74,32 @@ class ProjectDeleteView(LoginRequiredMixin, DeleteView):
     template_name = 'project/project_delete.html'
     model = Project
     success_url = reverse_lazy('webapp:project_list')
+
+
+User = get_user_model()
+
+
+class ProjectAddUserView(LoginRequiredMixin, View):
+    template_name = 'project/project_add_user.html'
+
+    def get(self, request, pk):
+        project = get_object_or_404(Project, pk=pk)
+        available_users = User.objects.exclude(id__in=project.users.values_list('id', flat=True)).order_by('username')
+        context = {
+            'project': project,
+            'available_users': available_users,
+        }
+        return render(request, self.template_name, context)
+
+    def post(self, request, pk):
+        project = get_object_or_404(Project, pk=pk)
+        user_id = request.POST.get('user_id')
+        if not user_id:
+            return redirect('webapp:project_add_user', pk=pk)
+        user = get_object_or_404(User, id=user_id)
+        if user in project.users.all():
+            pass
+        else:
+            project.users.add(user)
+
+        return redirect('webapp:project_detail', pk=project.pk)
