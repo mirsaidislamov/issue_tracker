@@ -1,6 +1,6 @@
 from django.contrib.auth import get_user_model
 from django.shortcuts import redirect, get_object_or_404, render
-from django.urls import reverse_lazy
+from django.urls import reverse_lazy, reverse
 from django.utils.http import urlencode
 from django.views import View
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
@@ -63,6 +63,11 @@ class ProjectCreateView(LoginRequiredMixin, CreateView):
     template_name = 'project/project_create.html'
     form_class = ProjectForm
 
+    def form_valid(self, form):
+        project = form.save()
+        project.users.add(self.request.user)
+        return super().form_valid(form)
+
 
 class ProjectUpdateView(LoginRequiredMixin, UpdateView):
     template_name = 'project/project_update.html'
@@ -101,5 +106,28 @@ class ProjectAddUserView(LoginRequiredMixin, View):
             pass
         else:
             project.users.add(user)
+
+        return redirect('webapp:project_detail', pk=project.pk)
+
+
+class ProjectRemoveUserView(LoginRequiredMixin, View):
+    template_name = 'project/project_remove_user.html'
+
+    def get(self, request, pk):
+        project = get_object_or_404(Project, pk=pk)
+        members = project.users.all().order_by('username')
+
+        return render(request, self.template_name, {
+            'project': project,
+            'project_members': members,
+        })
+
+    def post(self, request, pk):
+        project = get_object_or_404(Project, pk=pk)
+        user_id = request.POST.get('user_id')
+
+        if user_id:
+            user_to_remove = get_object_or_404(User, id=user_id)
+            project.users.remove(user_to_remove)
 
         return redirect('webapp:project_detail', pk=project.pk)
