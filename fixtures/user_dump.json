@@ -1,0 +1,285 @@
+[
+{
+  "model": "auth.group",
+  "pk": 1,
+  "fields": {
+    "name": "Project Manager",
+    "permissions": [
+      [
+        "add_project",
+        "webapp",
+        "project"
+      ],
+      [
+        "change_project",
+        "webapp",
+        "project"
+      ],
+      [
+        "delete_project",
+        "webapp",
+        "project"
+      ],
+      [
+        "add_task",
+        "webapp",
+        "task"
+      ],
+      [
+        "change_task",
+        "webapp",
+        "task"
+      ],
+      [
+        "delete_task",
+        "webapp",
+        "task"
+      ]
+    ]
+  }
+},
+{
+  "model": "auth.group",
+  "pk": 2,
+  "fields": {
+    "name": "Team Lead",
+    "permissions": [
+      [
+        "change_project",
+        "webapp",
+        "project"
+      ],
+      [
+        "add_task",
+        "webapp",
+        "task"
+      ],
+      [
+        "change_task",
+        "webapp",
+        "task"
+      ],
+      [
+        "delete_task",
+        "webapp",
+        "task"
+      ]
+    ]
+  }
+},
+{
+  "model": "auth.group",
+  "pk": 3,
+  "fields": {
+    "name": "Developer",
+    "permissions": [
+      [
+        "add_task",
+        "webapp",
+        "task"
+      ],
+      [
+        "change_task",
+        "webapp",
+        "task"
+      ]
+    ]
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$HQC4gUDx3roVvey6n6sYcZ$amsCAg05PTF5REU4zd4bJCYNlCkv7GfdsHtwJnRRc/0=",
+    "last_login": "2025-12-09T16:52:57.833Z",
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2025-11-13T07:26:15.990Z",
+    "groups": [
+      [
+        "Project Manager"
+      ]
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$qIoaDMjhCHY9W5CHrEgHTM$dBdEhrWqicLyw66bqCtWwwN3foPZT7BWA01KgY+epSk=",
+    "last_login": "2025-12-09T16:01:33.617Z",
+    "is_superuser": false,
+    "username": "user1",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-11-30T17:49:36.866Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 3,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$mtUmvpJwRuBS4qNBlwOiqG$eEToMHa6t/Xd8H7uSkXndQIxQAPq3jmlNHW9MXiUPLs=",
+    "last_login": "2025-12-01T06:53:05.360Z",
+    "is_superuser": false,
+    "username": "user2",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-12-01T06:53:05.028Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 4,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$iZAfAjkKcwpmCfV9QVnX1A$D7JhJ0K2G9HXseD0qRsaeqt158+V6733X0OCJ6J4lls=",
+    "last_login": "2025-12-01T07:17:10.300Z",
+    "is_superuser": false,
+    "username": "user3",
+    "first_name": "",
+    "last_name": "",
+    "email": "mirsaid.islamov@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-12-01T07:17:09.961Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 5,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$cF93YEod543MHfOsG6ls4w$WbWzfCOS5zfOo2/TDDOK3q+8BgZcrn11YhxuXPcT95M=",
+    "last_login": "2025-12-09T10:59:39.152Z",
+    "is_superuser": false,
+    "username": "user4",
+    "first_name": "",
+    "last_name": "",
+    "email": "mirsaid.islamov@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-12-01T07:23:00.558Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 6,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$g6aeIVY1Xl3CwFM7LT9F2v$xpcrNkZACGMwZ1AMl/wJSQPErlyEfUrqRfk1O7HL5Ac=",
+    "last_login": "2025-12-01T08:03:15.600Z",
+    "is_superuser": false,
+    "username": "user5",
+    "first_name": "",
+    "last_name": "",
+    "email": "mirsaid.islamov@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-12-01T08:03:15.265Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 7,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$eHli4lt6wnDEYSavSMw3AK$MJ7iyyJgfS/MEDsX/tkGU2xuCbIpJZVQhGAOoxBn7HI=",
+    "last_login": "2025-12-01T08:12:39.507Z",
+    "is_superuser": false,
+    "username": "user6",
+    "first_name": "Имя",
+    "last_name": "",
+    "email": "mirsaid.islamov@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-12-01T08:12:39.180Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 8,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$5VCvYFf2OTfXGrpQdkYg6a$ObRMx0a3anq9xKahhCON5MZHIFF0voANKM1Gl4VdcL4=",
+    "last_login": "2025-12-09T17:32:04.411Z",
+    "is_superuser": false,
+    "username": "manager",
+    "first_name": "Менеджер",
+    "last_name": "",
+    "email": "mirsaid.islamov@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-12-09T10:02:22Z",
+    "groups": [
+      [
+        "Project Manager"
+      ]
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 9,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$rGF3qLOXOAq6UE5HSmOVPs$/RCu0tjpwRYZ5C4/IdV5qQcaXbvZNQk+RT6ErnMQY3I=",
+    "last_login": "2025-12-09T17:41:21.153Z",
+    "is_superuser": false,
+    "username": "lead",
+    "first_name": "Капитан",
+    "last_name": "",
+    "email": "mirsaid.islamov@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-12-09T10:04:15Z",
+    "groups": [
+      [
+        "Team Lead"
+      ]
+    ],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 10,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$MSuojk356VwFsbRhW9kdLS$oH23ktp1779gdCc9zg59P2eXxguUMUUIscbCD4r5h7k=",
+    "last_login": "2025-12-09T17:36:22.848Z",
+    "is_superuser": false,
+    "username": "dev",
+    "first_name": "Разработчик",
+    "last_name": "",
+    "email": "mirsaid.islamov@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-12-09T10:06:45Z",
+    "groups": [
+      [
+        "Developer"
+      ]
+    ],
+    "user_permissions": []
+  }
+}
+]

@@ -20,9 +20,11 @@
                 <span class="card-text">—</span>
             {% endfor %}
         </p>
-        {% if user.is_authenticated %}
-            <a href="{% url 'webapp:task_update' pk=task.id %}" class="btn btn-outline-primary btn-sm">Изменить задачу</a>
-            <a href="{% url 'webapp:task_delete' pk=task.id %}" class="btn btn-outline-primary btn-sm">Удалить задачу</a>
+        {% if request.user in task.project.users.all %}
+            {% if user.is_authenticated %}
+                <a href="{% url 'webapp:task_update' pk=task.id %}" class="btn btn-outline-primary btn-sm">Изменить задачу</a>
+                <a href="{% url 'webapp:task_delete' pk=task.id %}" class="btn btn-outline-primary btn-sm">Удалить задачу</a>
+            {% endif %}
         {% endif %}
       </div>
 </div>

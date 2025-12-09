@@ -16,7 +16,7 @@
         </button>
         <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
           <div class="navbar-nav">
-          {% if user.is_authenticated %}
+          {% if user.is_authenticated and perms.webapp.add_project %}
             <a class="nav-link active" aria-current="page" href="{% url 'webapp:project_create' %}">Добавить проект</a>
           {% endif %}
             {% if request.user.is_authenticated %}

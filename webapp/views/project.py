@@ -1,11 +1,11 @@
 from django.contrib.auth import get_user_model
 from django.shortcuts import redirect, get_object_or_404, render
-from django.urls import reverse_lazy, reverse
+from django.urls import reverse_lazy
 from django.utils.http import urlencode
 from django.views import View
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 from django.db.models import Q
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 
 from webapp.forms import SearchForm
 from webapp.forms.project import ProjectForm
@@ -59,9 +59,10 @@ class ProjectDetailView(DetailView):
         return context
 
 
-class ProjectCreateView(LoginRequiredMixin, CreateView):
+class ProjectCreateView(PermissionRequiredMixin, LoginRequiredMixin, CreateView):
     template_name = 'project/project_create.html'
     form_class = ProjectForm
+    permission_required = 'webapp.add_project'
 
     def form_valid(self, form):
         project = form.save()
@@ -69,23 +70,32 @@ class ProjectCreateView(LoginRequiredMixin, CreateView):
         return super().form_valid(form)
 
 
-class ProjectUpdateView(LoginRequiredMixin, UpdateView):
+class ProjectUpdateView(PermissionRequiredMixin, LoginRequiredMixin, UpdateView):
     template_name = 'project/project_update.html'
     form_class = ProjectForm
     model = Project
+    permission_required = 'webapp.change_project'
+
+    def get_queryset(self):
+        return Project.objects.filter(users=self.request.user)
 
 
-class ProjectDeleteView(LoginRequiredMixin, DeleteView):
+class ProjectDeleteView(PermissionRequiredMixin, LoginRequiredMixin, DeleteView):
     template_name = 'project/project_delete.html'
     model = Project
     success_url = reverse_lazy('webapp:project_list')
+    permission_required = 'webapp.delete_project'
+
+    def get_queryset(self):
+        return Project.objects.filter(users=self.request.user)
 
 
 User = get_user_model()
 
 
-class ProjectAddUserView(LoginRequiredMixin, View):
+class ProjectAddUserView(PermissionRequiredMixin, LoginRequiredMixin, View):
     template_name = 'project/project_add_user.html'
+    permission_required = 'webapp.change_project'
 
     def get(self, request, pk):
         project = get_object_or_404(Project, pk=pk)
@@ -109,9 +119,13 @@ class ProjectAddUserView(LoginRequiredMixin, View):
 
         return redirect('webapp:project_detail', pk=project.pk)
 
+    def get_queryset(self):
+        return Project.objects.filter(users=self.request.user)
 
-class ProjectRemoveUserView(LoginRequiredMixin, View):
+
+class ProjectRemoveUserView(PermissionRequiredMixin, LoginRequiredMixin, View):
     template_name = 'project/project_remove_user.html'
+    permission_required = 'webapp.change_project'
 
     def get(self, request, pk):
         project = get_object_or_404(Project, pk=pk)
@@ -131,3 +145,6 @@ class ProjectRemoveUserView(LoginRequiredMixin, View):
             project.users.remove(user_to_remove)
 
         return redirect('webapp:project_detail', pk=project.pk)
+
+    def get_queryset(self):
+        return Project.objects.filter(users=self.request.user)
